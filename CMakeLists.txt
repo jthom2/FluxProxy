@@ -8,3 +8,11 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 add_executable(fluxproxy
         src/main.cpp
 )
+
+target_compile_features(fluxproxy PRIVATE cxx_std_23)
+
+target_compile_options(fluxproxy PRIVATE
+    -Wall
+    -Wextra
+    -Wpedantic
+)
