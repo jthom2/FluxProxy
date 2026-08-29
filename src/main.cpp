@@ -13,7 +13,7 @@
 
 int main()
 {
-    std::cout << "FluxProxy starting..." << "\n";
+    std::cout << "Server starting..." << "\n";
 
     struct sockaddr_un my_addr;     // Unix specific sockaddr_in
 
