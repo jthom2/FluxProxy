@@ -29,7 +29,7 @@ int main()
 
 
 // Create Socket ////////////////////////////////////////////////
-    int serverSocket = socket(AF_UNIX, SOCK_STREAM, 0); // (domain, type, protocol) => (IPv4, TCP, default/auto)
+    int serverSocket = socket(AF_UNIX, SOCK_STREAM, 0); // (domain, type, protocol) => (filesystem, TCP, default/auto)
 
     if (serverSocket == -1)
     {
