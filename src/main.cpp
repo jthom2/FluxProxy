@@ -21,9 +21,10 @@ int main()
     serverAddress.sin_family = AF_INET;
     serverAddress.sin_port = htons(8080);   // htons() handles byte order
 
+    // converts human readable IPv4 to binary IPv4 representation
     inet_pton(
     AF_INET,
-    "127.0.0.1",                // converts human readable IPv4 to binary IPv4 representation
+    "127.0.0.1",
     &serverAddress.sin_addr
 );
 
@@ -61,6 +62,15 @@ int main()
 
 // Listen Socket ////////////////////////////////////////////////
     int serverListen = listen(serverSocket, 10);
+
+    if (serverListen < 0)
+    {
+        std::cerr << "          Listen failed\n";
+        handle_error("listen");
+    } else
+    {
+        std::cout << "          Listen success: " << serverListen << "\n";
+    }
 
 
 
