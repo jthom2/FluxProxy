@@ -2,9 +2,9 @@
 #include <sys/socket.h>
 #include <sys/un.h>
 #include <unistd.h>
+#include <arpa/inet.h>
+#include <netinet/in.h>
 
-
-#define MY_SOCK_PATH "/tmp/my_runtime_socket.sock"
 
 #define handle_error(msg) \
     do { perror(msg); exit(EXIT_FAILURE); } while (0)
@@ -15,20 +15,23 @@ int main()
 {
     std::cout << "\n          Server starting...\n\n";
 
-    struct sockaddr_un my_addr;     // Unix specific sockaddr_in
+    struct sockaddr_in serverAddress{};
+    
+    
+    serverAddress.sin_family = AF_INET;
+    serverAddress.sin_port = htons(8080);   // htons() handles byte order
 
+    inet_pton(
+    AF_INET,
+    "127.0.0.1",                // converts human readable IPv4 to binary IPv4 representation
+    &serverAddress.sin_addr
+);
 
-    memset(&my_addr, 0, sizeof(struct sockaddr_un));
-    my_addr.sun_family = AF_UNIX;
-
-    strncpy(my_addr.sun_path, MY_SOCK_PATH,sizeof(my_addr.sun_path) - 1);
-
-    unlink(my_addr.sun_path);       // Clean path from previous bind()'s
 
 
 
 // Create Socket ////////////////////////////////////////////////
-    int serverSocket = socket(AF_UNIX, SOCK_STREAM, 0); // (domain, type, protocol) => (filesystem, TCP, default/auto)
+    int serverSocket = socket(AF_INET, SOCK_STREAM, 0); // (domain, type, protocol) => (filesystem, TCP, default/auto)
 
     if (serverSocket == -1)
     {
@@ -43,7 +46,7 @@ int main()
 
 
 // Bind Socket ////////////////////////////////////////////////
-    int serverBind = bind(serverSocket, (struct sockaddr *) &my_addr, sizeof (struct sockaddr_un));
+    int serverBind = bind(serverSocket, reinterpret_cast<sockaddr*>(&serverAddress), sizeof(serverAddress));
 
     if (serverBind < 0)
     {
@@ -88,7 +91,7 @@ int main()
     close(serverAccept);
     close(serverSocket);
 
-    unlink(MY_SOCK_PATH);
+
 
     return 0;
 }
